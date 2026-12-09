@@ -86,5 +86,11 @@ if (words < 8 || words > 40) {
   fail(`entry has ${words} words; expected 8..40`);
 }
 
+// 8. The excuse must name its cause: the thing that actually made the AI
+// late (here, the morning update), or it reads as a generic apology.
+if (!/update/i.test(text)) {
+  fail('entry never names what made it late ("update")');
+}
+
 console.log(`ok: ${chars} chars, ${words} words`);
 console.log(text);
